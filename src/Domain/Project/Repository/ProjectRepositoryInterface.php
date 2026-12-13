@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Project\Domain\Repository;
+namespace App\Domain\Project\Repository;
 
 use App\Domain\Project\ValueObject\ProjectId;
-use App\Project\Domain\Entity\Project;
-use App\Project\Domain\ValueObject\Slug;
+use App\Domain\Project\Entity\Project;
+use App\Domain\Project\ValueObject\Slug;
 
 
 interface ProjectRepositoryInterface

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Project\Domain\Entity;
+namespace App\Domain\Project\Entity;
 
-use App\Identity\Domain\ValueObject\UserId;
-use App\Project\Domain\ValueObject\ProjectRole;
+use App\Domain\User\ValueObject\UserId;
+use App\Domain\Project\ValueObject\ProjectRole;
 
 final class ProjectMember
 {

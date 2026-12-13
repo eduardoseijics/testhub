@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Project\Domain\Event;
+namespace App\Domain\Project\Event;
 
 use App\Shared\Domain\Event\DomainEvent;
 

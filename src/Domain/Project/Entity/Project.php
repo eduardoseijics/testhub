@@ -1,15 +1,15 @@
 <?php
 
-namespace App\Project\Domain\Entity;
+namespace App\Domain\Project\Entity;
 
 use App\Domain\User\ValueObject\UserId;
-use App\Project\Domain\Event\MemberAddedToProject;
-use App\Project\Domain\Event\ProjectArchived;
-use App\Project\Domain\Event\ProjectCreated;
-use App\Project\Domain\ValueObject\ProjectId;
-use App\Project\Domain\ValueObject\ProjectRole;
-use App\Project\Domain\ValueObject\ProjectStatus;
-use App\Project\Domain\ValueObject\Slug;
+use App\Domain\Project\Event\MemberAddedToProject;
+use App\Domain\Project\Event\ProjectArchived;
+use App\Domain\Project\Event\ProjectCreated;
+use App\Domain\Project\ValueObject\ProjectId;
+use App\Domain\Project\ValueObject\ProjectRole;
+use App\Domain\Project\ValueObject\ProjectStatus;
+use App\Domain\Project\ValueObject\Slug;
 use App\Shared\Domain\AggregateRoot;
 
 final class Project extends AggregateRoot

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Project\Domain\ValueObject;
+namespace App\Domain\Project\ValueObject;
 
 use App\Shared\Domain\ValueObject\ValueObjectInterface;
 
