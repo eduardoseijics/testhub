@@ -27,3 +27,19 @@ The `Project` aggregate is where I'm exploring how to keep business rules close 
 Project creation and user registration are in progress. Test suite, case, and step management are planned.
 
 The app uses Symfony and Doctrine ORM.
+
+## Local development
+
+Install Docker with Compose and run the following from the project root. On WSL with Docker Desktop, enable integration for your distro.
+
+- First setup: `docker compose run --build --rm app composer install`
+- Daily development: `docker compose up`
+- After dependencies change: `docker compose run --rm app composer install`
+
+Composer dependencies persist in the `app_vendor` volume. The code is mounted into the PHP container, so edits show up without rebuilding.
+
+The app listens at `http://localhost:8080`. If that port is unavailable, run `TESTHUB_PORT=8081 docker compose up` and use `http://localhost:8081`.
+
+To run a Symfony console command, use `docker compose exec app php bin/console about`.
+
+Compose sets `DATABASE_URL` and `MAILER_DSN` to use its PostgreSQL and Mailpit services without editing `.env.local`. PostgreSQL keeps its existing volume, and migrations are run manually when needed.
