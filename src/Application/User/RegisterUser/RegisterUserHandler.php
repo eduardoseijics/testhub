@@ -9,6 +9,8 @@ use App\Domain\User\Repository\UserRepositoryInterface;
 use App\Domain\User\ValueObject\Email;
 use App\Domain\User\ValueObject\UserId;
 use App\Domain\User\ValueObject\UserName;
+use App\Domain\User\ValueObject\UserPassword;
+use App\Domain\User\ValueObject\UserProfile;
 use App\Shared\Domain\PasswordHasherInterface;
 use App\Shared\Domain\UuidGeneratorInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
@@ -25,6 +27,8 @@ final class RegisterUserHandler
   public function handle(RegisterUserCommand $command): string
   {
     $email = new Email($command->email);
+    $password = new UserPassword($command->password);
+    $profile = new UserProfile($command->profile);
 
     if ($this->users->existsByEmail($email)) {
       throw new UserAlreadyExistsException("Email already in use");
@@ -34,8 +38,8 @@ final class RegisterUserHandler
       id: new UserId($this->uuidGenerator->generate()),
       name: new UserName($command->name),
       email: $email,
-      hashedPassword: $this->hasher->hash($command->password),
-      profile: $command->profile,
+      hashedPassword: $this->hasher->hash($password->value()),
+      profile: $profile,
     );
 
     $this->users->save($user);

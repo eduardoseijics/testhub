@@ -3,13 +3,25 @@ doctrine:
         url: '%env(resolve:DATABASE_URL)%'
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
+        types:
+            user_id: App\Infrastructure\Persistence\Doctrine\User\Type\UserIdType
+            user_name: App\Infrastructure\Persistence\Doctrine\User\Type\UserNameType
+            user_email: App\Infrastructure\Persistence\Doctrine\User\Type\UserEmailType
+            user_profile: App\Infrastructure\Persistence\Doctrine\User\Type\UserProfileType
+            user_status: App\Infrastructure\Persistence\Doctrine\User\Type\UserStatusType
     orm:
         auto_generate_proxy_classes: true
         enable_lazy_ghost_objects: true
         report_fields_where_declared: true
         naming_strategy: doctrine.orm.naming_strategy.underscore_number_aware
         auto_mapping: false
-        
+        mappings:
+            Domain:
+                is_bundle: false
+                type: xml
+                dir: '%kernel.project_dir%/config/doctrine'
+                prefix: 'App\Domain'
+
 when@test:
     doctrine:
         dbal:

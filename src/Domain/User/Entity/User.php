@@ -5,6 +5,7 @@ namespace App\Domain\User\Entity;
 use App\Domain\User\ValueObject\Email;
 use App\Domain\User\ValueObject\UserId;
 use App\Domain\User\ValueObject\UserName;
+use App\Domain\User\ValueObject\UserProfile;
 use App\Domain\User\ValueObject\UserStatus;
 use App\Domain\User\Event\UserRegistered;
 use App\Shared\Domain\AggregateRoot;
@@ -16,7 +17,7 @@ final class User extends AggregateRoot
     private UserName           $name,
     private Email              $email,
     private string             $hashedPassword,
-    private string             $profile,
+    private UserProfile        $profile,
     private array              $permissions,
     private UserStatus         $status,
     private \DateTimeImmutable $createdAt,
@@ -27,7 +28,7 @@ final class User extends AggregateRoot
     UserName $name,
     Email    $email,
     string   $hashedPassword,
-    string   $profile,
+    UserProfile $profile,
   ): self {
     $user = new self(
       id            : $id,
@@ -44,7 +45,7 @@ final class User extends AggregateRoot
       userId : $id->value(),
       name   : $name->value(),
       email  : $email->value(),
-      profile: $profile,
+      profile: $profile->value(),
     ));
 
     return $user;
@@ -55,7 +56,7 @@ final class User extends AggregateRoot
   public function name(): UserName                { return $this->name; }
   public function email(): Email                  { return $this->email; }
   public function hashedPassword(): string        { return $this->hashedPassword; }
-  public function profile(): string               { return $this->profile; }
+  public function profile(): UserProfile          { return $this->profile; }
   public function permissions(): array            { return $this->permissions; }
   public function status(): UserStatus            { return $this->status; }
   public function createdAt(): \DateTimeImmutable { return $this->createdAt; }

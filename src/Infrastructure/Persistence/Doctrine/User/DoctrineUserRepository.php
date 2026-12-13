@@ -3,9 +3,11 @@
 namespace App\Infrastructure\Persistence\Doctrine\User;
 
 use App\Domain\User\Entity\User;
+use App\Domain\User\Exception\UserAlreadyExistsException;
 use App\Domain\User\Repository\UserRepositoryInterface;
 use App\Domain\User\ValueObject\Email;
 use App\Domain\User\ValueObject\UserId;
+use Doctrine\DBAL\Exception\UniqueConstraintViolationException;
 use Doctrine\ORM\EntityManagerInterface;
 
 final class DoctrineUserRepository implements UserRepositoryInterface
@@ -17,7 +19,21 @@ final class DoctrineUserRepository implements UserRepositoryInterface
   public function save(User $user): void
   {
     $this->em->persist($user);
-    $this->em->flush();
+
+    try {
+      $this->em->flush();
+    } catch (UniqueConstraintViolationException $exception) {
+      $emailExists = $this->em->getConnection()->fetchOne(
+        'SELECT 1 FROM users WHERE email = ?',
+        [$user->email()->value()],
+      ) !== false;
+
+      if (!$emailExists) {
+        throw $exception;
+      }
+
+      throw new UserAlreadyExistsException('Email already in use', 0, $exception);
+    }
   }
 
   public function findById(UserId $id): ?User

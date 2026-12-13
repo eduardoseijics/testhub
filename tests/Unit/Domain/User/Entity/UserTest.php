@@ -7,6 +7,7 @@ use App\Domain\User\Event\UserRegistered;
 use App\Domain\User\ValueObject\Email;
 use App\Domain\User\ValueObject\UserId;
 use App\Domain\User\ValueObject\UserName;
+use App\Domain\User\ValueObject\UserProfile;
 use PHPUnit\Framework\TestCase;
 
 final class UserTest extends TestCase
@@ -22,11 +23,11 @@ final class UserTest extends TestCase
     string    $profile = 'qa',
   ): User {
     return User::register(
-      id: $id      ?? UserId::generate(),
+      id: $id      ?? UserId::from('60deade4-bb2d-4559-8f94-829035c597bf'),
       name: $name    ?? new UserName('João Silva'),
       email: $email   ?? new Email('joao@email.com'),
       hashedPassword: password_hash('Senha@123', PASSWORD_ARGON2ID),
-      profile: $profile,
+      profile: new UserProfile($profile),
     );
   }
 
@@ -36,7 +37,7 @@ final class UserTest extends TestCase
 
   public function test_register_returns_user_with_correct_data(): void
   {
-    $id    = UserId::generate();
+    $id    = UserId::from('60deade4-bb2d-4559-8f94-829035c597bf');
     $name  = new UserName('João Silva');
     $email = new Email('joao@email.com');
 
@@ -45,13 +46,13 @@ final class UserTest extends TestCase
       name: $name,
       email: $email,
       hashedPassword: 'hashed',
-      profile: 'admin',
+      profile: new UserProfile('admin'),
     );
 
     $this->assertTrue($user->id()->equals($id));
     $this->assertTrue($user->name()->equals($name));
     $this->assertTrue($user->email()->equals($email));
-    $this->assertSame('admin', $user->profile());
+    $this->assertSame('admin', $user->profile()->value());
     $this->assertSame('hashed', $user->hashedPassword());
     $this->assertEmpty($user->permissions());
   }
@@ -88,7 +89,7 @@ final class UserTest extends TestCase
 
   public function test_user_registered_event_has_correct_data(): void
   {
-    $id    = UserId::generate();
+    $id    = UserId::from('60deade4-bb2d-4559-8f94-829035c597bf');
     $name  = new UserName('Maria Souza');
     $email = new Email('maria@email.com');
 

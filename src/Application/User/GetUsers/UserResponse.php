@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\User;
+namespace App\Application\User\GetUsers;
 
 use App\Domain\User\Entity\User;
 
@@ -21,7 +21,7 @@ final readonly class UserResponse
       id       : $user->id()->value(),
       name     : $user->name()->value(),
       email    : $user->email()->value(),
-      profile  : $user->profile(),
+      profile  : $user->profile()->value(),
       status   : $user->status()->value(),
       createdAt: $user->createdAt()->format(\DateTimeInterface::ATOM),
     );

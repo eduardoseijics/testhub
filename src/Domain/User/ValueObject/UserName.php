@@ -20,6 +20,11 @@ final class UserName implements ValueObjectInterface
     $this->value = $value;
   }
 
+  public static function from(string $value): self
+  {
+    return new self($value);
+  }
+
   /**
    * Validates domain rules for UserName
    * @return void

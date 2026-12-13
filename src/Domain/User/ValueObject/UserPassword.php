@@ -3,7 +3,6 @@
 namespace App\Domain\User\ValueObject;
 
 use App\Shared\Domain\ValueObject\ValueObjectInterface;
-use App\Identity\Domain\Exception\InvalidUserPasswordException;
 use InvalidArgumentException;
 
 final class UserPassword implements ValueObjectInterface
@@ -13,7 +12,7 @@ final class UserPassword implements ValueObjectInterface
   /**
    * Constructs a new UserPassword value object
    * @param string $value
-   * @throws InvalidUserPasswordException if the value is invalid
+   * @throws InvalidArgumentException if the value is invalid
    */
   public function __construct(string $value)
   {
@@ -24,7 +23,7 @@ final class UserPassword implements ValueObjectInterface
   /**
    * Validates domain rules for UserPassword
    * @return void
-   * @throws InvalidUserPasswordException
+   * @throws InvalidArgumentException
    */
   private function validate(string $value): void
   {
@@ -60,7 +59,7 @@ final class UserPassword implements ValueObjectInterface
    * Asserts that the password is not empty
    * @param string $password
    * @return void
-   * @throws InvalidUserPasswordException
+   * @throws InvalidArgumentException
    */
   private function assertNotEmpty(string $password): void
   {

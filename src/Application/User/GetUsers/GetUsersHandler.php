@@ -1,8 +1,7 @@
 <?php
 
-namespace App\Application\User;
+namespace App\Application\User\GetUsers;
 
-use App\Application\User\UserResponse;
 use App\Domain\User\Repository\UserRepositoryInterface;
 use App\Shared\Application\PaginatedQuery;
 use App\Shared\Application\PaginatedResponse;
