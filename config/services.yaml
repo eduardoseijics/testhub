@@ -11,8 +11,8 @@ services:
             - '../src/*/Domain/'
             - '../src/Shared/Domain/'
 
-    App\Identity\Domain\Repository\UserRepositoryInterface:
-        class: App\Identity\Infrastructure\Persistence\DoctrineUserRepository
+    App\Domain\User\Repository\UserRepositoryInterface:
+        class: App\Infrastructure\Persistence\Doctrine\User\DoctrineUserRepository
 
-    App\Project\Domain\Repository\ProjectRepositoryInterface:
-        class: App\Project\Infrastructure\Persistence\DoctrineProjectRepository
+    App\Domain\Project\Repository\ProjectRepositoryInterface:
+        class: App\Application\Project\Infrastructure\Persistence\DoctrineProjectRepository

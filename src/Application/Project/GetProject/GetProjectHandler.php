@@ -1,6 +1,8 @@
 <?php
 
-use App\Project\Domain\Repository\ProjectRepositoryInterface;
+namespace App\Application\Project\GetProject;
+
+use App\Domain\Project\Repository\ProjectRepositoryInterface;
 
 class GetProjectHandler
 {

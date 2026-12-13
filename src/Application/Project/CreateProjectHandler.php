@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Project\Application\Command;
+namespace App\Application\Project;
 
-use App\Project\Domain\Entity\Project;
-use App\Project\Domain\Repository\ProjectRepositoryInterface;
-use App\Project\Domain\ValueObject\ProjectId;
-use App\Project\Domain\ValueObject\Slug;
+use App\Domain\Project\Entity\Project;
+use App\Domain\Project\Repository\ProjectRepositoryInterface;
+use App\Domain\Project\ValueObject\ProjectId;
+use App\Domain\Project\ValueObject\Slug;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use App\Domain\User\ValueObject\UserId;
 

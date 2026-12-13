@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Project\Infrastructure\Persistence\Mapping;
+namespace App\Application\Project\Infrastructure\Persistence\Mapping;
 
 use Doctrine\ORM\Mapping\Builder\ClassMetadataBuilder;
 use Doctrine\ORM\Mapping\ClassMetadata;

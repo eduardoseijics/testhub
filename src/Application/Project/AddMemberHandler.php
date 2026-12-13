@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Project\Application\Command;
+namespace App\Application\Project;
 
 use App\Application\Project\AddMemberCommand;
 use App\Domain\Project\ValueObject\ProjectId;
-use App\Identity\Domain\ValueObject\UserId;
-use App\Project\Domain\Repository\ProjectRepositoryInterface;
-use App\Project\Domain\ValueObject\ProjectRole;
+use App\Domain\User\ValueObject\UserId;
+use App\Domain\Project\Repository\ProjectRepositoryInterface;
+use App\Domain\Project\ValueObject\ProjectRole;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 
 final class AddMemberHandler

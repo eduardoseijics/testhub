@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Project\Infrastructure\Http\Controller;
+namespace App\Application\Project\Infrastructure\Http\Controller;
 
-use App\Project\Application\Command\AddMemberCommand;
-use App\Project\Application\Command\AddMemberHandler;
-use App\Project\Application\Command\CreateProjectCommand;
-use App\Project\Application\Command\CreateProjectHandler;
+use App\Application\Project\AddMemberCommand;
+use App\Application\Project\AddMemberHandler;
+use App\Application\Project\CreateProjectCommand;
+use App\Application\Project\CreateProjectHandler;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;

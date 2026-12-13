@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Project\Application\Command;
+namespace App\Application\Project;
 
 final readonly class CreateProjectCommand
 {
