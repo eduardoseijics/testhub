@@ -1,6 +1,8 @@
 doctrine:
     dbal:
         url: '%env(resolve:DATABASE_URL)%'
+        # Managed explicitly by the project repository and its migration.
+        schema_filter: '~^(?!projects$)~'
         profiling_collect_backtrace: '%kernel.debug%'
         use_savepoints: true
         types:

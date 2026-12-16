@@ -27,6 +27,23 @@ final class Project extends AggregateRoot
         private \DateTimeImmutable $createdAt,
     ) {}
 
+    /** @param list<ProjectMember> $members */
+    public static function restore(
+        ProjectId $id,
+        string $name,
+        Slug $slug,
+        ?string $description,
+        UserId $ownerId,
+        ProjectStatus $status,
+        \DateTimeImmutable $createdAt,
+        array $members,
+    ): self {
+        $project = new self($id, $name, $slug, $description, $ownerId, $status, $createdAt);
+        $project->members = $members;
+
+        return $project;
+    }
+
     public static function create(
         ProjectId $id,
         string    $name,
@@ -95,6 +112,11 @@ final class Project extends AggregateRoot
         $this->assertNotArchived();
         $this->status = ProjectStatus::archived();
         $this->recordEvent(new ProjectArchived(projectId: $this->id->value()));
+    }
+
+    public function isAdmin(UserId $userId): bool
+    {
+        return $this->findMember($userId)?->role()->isAdmin() ?? false;
     }
 
     public function isMember(UserId $userId): bool

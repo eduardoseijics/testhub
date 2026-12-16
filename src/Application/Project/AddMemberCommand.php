@@ -8,6 +8,6 @@ class AddMemberCommand
     public readonly string $executorId,
     public readonly string $targetUserId,
     public readonly string $projectId,
-    public readonly string $newRole,
+    public readonly string $role,
   ) {}
 }

@@ -2,8 +2,10 @@
 
 namespace App\Application\Project;
 
-use App\Application\Project\AddMemberCommand;
+use App\Domain\Project\Entity\Project;
+use App\Domain\Project\Exception\ProjectMembershipAccessDenied;
 use App\Domain\Project\ValueObject\ProjectId;
+use App\Domain\User\Repository\UserRepositoryInterface;
 use App\Domain\User\ValueObject\UserId;
 use App\Domain\Project\Repository\ProjectRepositoryInterface;
 use App\Domain\Project\ValueObject\ProjectRole;
@@ -13,23 +15,30 @@ final class AddMemberHandler
 {
   public function __construct(
     private ProjectRepositoryInterface $projects,
+    private UserRepositoryInterface $users,
     private EventDispatcherInterface   $dispatcher,
   ) {}
 
   public function __invoke(AddMemberCommand $command): void
   {
-    $project = $this->projects->findById(ProjectId::from($command->projectId));
+    $executorId = UserId::from($command->executorId);
+    $project = $this->projects->update(
+      ProjectId::from($command->projectId),
+      function (Project $project) use ($command, $executorId): void {
+        if (!$project->isAdmin($executorId)) {
+          throw new ProjectMembershipAccessDenied('Only project admins can add members');
+        }
 
-    if ($project === null) {
-      throw new \DomainException("Project not found");
-    }
+        $targetId = UserId::from($command->targetUserId);
+        $target = $this->users->findById($targetId);
 
-    $project->addMember(
-      userId: UserId::from($command->userId),
-      role: ProjectRole::from($command->role),
+        if ($target === null) {
+          throw new \OutOfBoundsException('User not found');
+        }
+
+        $project->addMember($target->id(), ProjectRole::from($command->role));
+      },
     );
-
-    $this->projects->save($project);
 
     foreach ($project->pullEvents() as $event) {
       $this->dispatcher->dispatch($event, $event->eventName());

@@ -7,7 +7,7 @@ use App\Domain\Project\ValueObject\ProjectRole;
 
 final class ProjectMember
 {
-    private function __construct(
+    public function __construct(
         private UserId             $userId,
         private ProjectRole        $role,
         private \DateTimeImmutable $joinedAt,

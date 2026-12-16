@@ -8,12 +8,14 @@ use App\Domain\Project\ValueObject\ProjectId;
 use App\Domain\Project\ValueObject\Slug;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use App\Domain\User\ValueObject\UserId;
+use App\Shared\Domain\UuidGeneratorInterface;
 
 final class CreateProjectHandler
 {
   public function __construct(
     private ProjectRepositoryInterface $projects,
     private EventDispatcherInterface   $dispatcher,
+    private UuidGeneratorInterface $uuidGenerator,
   ) {}
 
   public function __invoke(CreateProjectCommand $command): string
@@ -25,7 +27,7 @@ final class CreateProjectHandler
     }
 
     $project = Project::create(
-      id: ProjectId::generate(),
+      id: ProjectId::from($this->uuidGenerator->generate()),
       name: $command->name,
       slug: $slug,
       ownerId: UserId::from($command->ownerUserId),
